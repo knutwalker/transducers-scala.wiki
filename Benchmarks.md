@@ -46,7 +46,7 @@ the iteration.
 ## Result
 
              impl | op           | ops/sec     | error
------------------:|--------------|-------------|----------
+-----------------:|--------------|------------:|----------:
 java-collections  | 1            | 4.032       | 0.582
 java-collections  | 2            | 21.429      | 0.165
 scala-collections | 1            | 0.903       | 0.953
@@ -64,3 +64,28 @@ scala-transducers | 2            | 6510019.388 | 80923.674
 ## Summary
 
 Both transducer implementations are similar. transducers-scala are specialized for ints, which is likely responsible for the better performance. Also, the benchmarks for Java code are written in Scala, I should probably rewrite them in Java to get a better picture.
+
+
+# Additional List focused Benchmark
+
+After I implemented, that Builders that can be used during reduction, I wanted to compare different ways of transforming a List
+
+## Dataset
+
+\[1..10000](list of 10 thousand integers)
+
+## Operation
+
+- (map * 2) (filter % 4 == 0) (map - 42) (take 50)
+
+## Result
+
+I benchmarked `scala.List` (1), `fj.data.List` from functionaljava (2),
+the old transducer implementation (0.2), and the new implementation (0.3)
+
+             impl | ops/sec    | error
+-----------------:|-----------:|----------:
+scala-collections | 5115.946   | 759.593
+functionaljava    | 4091.125   | 128.808
+old-transducers   | 50739.559  | 1597.439
+new-transducers   | 327457.876 | 11594.539
