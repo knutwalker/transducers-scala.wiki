@@ -80,8 +80,8 @@ After I implemented, that Builders that can be used during reduction, I wanted t
 
 ## Result
 
-I benchmarked `scala.List` (1), `fj.data.List` from functionaljava (2),
-the old transducer implementation (0.2), and the new implementation (0.3)
+I benchmarked `scala.List`, `fj.data.List` from functionaljava,
+the old transducer implementation (v0.2), and the new implementation (v0.3)
 
              impl | ops/sec    | error
 -----------------:|-----------:|----------:
